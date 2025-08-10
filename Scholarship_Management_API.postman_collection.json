@@ -1,0 +1,811 @@
+{
+	"info": {
+		"_postman_id": "scholarship-management-api",
+		"name": "Scholarship Management API",
+		"description": "Complete API collection for the Scholarship Management System with Cost Tracking",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register Student",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "register"]
+						}
+					}
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@scholarship.com\",\n    \"password\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "login"]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/logout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "logout"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Public Endpoints",
+			"item": [
+				{
+					"name": "List Active Scholarships",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/scholarships",
+							"host": ["{{base_url}}"],
+							"path": ["api", "scholarships"]
+						}
+					}
+				},
+				{
+					"name": "View Scholarship Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/scholarships/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "scholarships", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Student Endpoints",
+			"item": [
+				{
+					"name": "View Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/profile",
+							"host": ["{{base_url}}"],
+							"path": ["api", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Name\",\n    \"email\": \"updated@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/profile",
+							"host": ["{{base_url}}"],
+							"path": ["api", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Apply for Scholarship",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"scholarship_id\": 1,\n    \"motivation\": \"I am a dedicated student with a strong academic record and a passion for learning. I believe this scholarship will help me achieve my educational goals and contribute to society.\",\n    \"requested_amount\": 2500.00\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/applications",
+							"host": ["{{base_url}}"],
+							"path": ["api", "applications"]
+						}
+					}
+				},
+				{
+					"name": "View My Applications",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/my-applications",
+							"host": ["{{base_url}}"],
+							"path": ["api", "my-applications"]
+						}
+					}
+				},
+				{
+					"name": "View Application Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/applications/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "applications", "1"]
+						}
+					}
+				},
+				{
+					"name": "View Application Review Logs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/applications/1/logs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "applications", "1", "logs"]
+						}
+					}
+				},
+				{
+					"name": "View My Awards",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/my-awards",
+							"host": ["{{base_url}}"],
+							"path": ["api", "my-awards"]
+						}
+					}
+				},
+				{
+					"name": "View Award Disbursements",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/awards/1/disbursements",
+							"host": ["{{base_url}}"],
+							"path": ["api", "awards", "1", "disbursements"]
+						}
+					}
+				},
+				{
+					"name": "View Disbursement Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/disbursements/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "disbursements", "1"]
+						}
+					}
+				},
+				{
+					"name": "Upload Document",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "document_type",
+									"value": "transcript",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Academic transcript for scholarship application",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/applications/1/documents",
+							"host": ["{{base_url}}"],
+							"path": ["api", "applications", "1", "documents"]
+						}
+					}
+				},
+				{
+					"name": "Upload Receipt",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "receipt_type",
+									"value": "tuition_payment",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Receipt for tuition payment",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/disbursements/1/receipts",
+							"host": ["{{base_url}}"],
+							"path": ["api", "disbursements", "1", "receipts"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Admin Endpoints",
+			"item": [
+				{
+					"name": "Create Scholarship",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"New Scholarship Program\",\n    \"description\": \"A new scholarship program for outstanding students\",\n    \"max_amount\": 5000.00,\n    \"deadline\": \"2024-12-31\",\n    \"status\": \"active\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/scholarships",
+							"host": ["{{base_url}}"],
+							"path": ["api", "scholarships"]
+						}
+					}
+				},
+				{
+					"name": "Update Scholarship",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Updated Scholarship Program\",\n    \"description\": \"Updated description for the scholarship program\",\n    \"max_amount\": 6000.00,\n    \"deadline\": \"2024-12-31\",\n    \"status\": \"active\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/scholarships/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "scholarships", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Scholarship",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/scholarships/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "scholarships", "1"]
+						}
+					}
+				},
+				{
+					"name": "View All Applications",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/applications",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "applications"]
+						}
+					}
+				},
+				{
+					"name": "View Specific Application",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/applications/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "applications", "1"]
+						}
+					}
+				},
+				{
+					"name": "Review Application",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"approved\",\n    \"notes\": \"Application approved after thorough review\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/applications/1/review",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "applications", "1", "review"]
+						}
+					}
+				},
+				{
+					"name": "Create Award",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"allocations\": [\n        {\n            \"cost_category_id\": 1,\n            \"amount\": 2000.00\n        },\n        {\n            \"cost_category_id\": 2,\n            \"amount\": 500.00\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/applications/1/award",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "applications", "1", "award"]
+						}
+					}
+				},
+				{
+					"name": "View All Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/users",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users"]
+						}
+					}
+				},
+				{
+					"name": "Create User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"New Admin User\",\n    \"email\": \"newadmin@scholarship.com\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\",\n    \"role\": \"admin\",\n    \"status\": \"active\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Cost Management",
+			"item": [
+				{
+					"name": "Create Cost Category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Tuition Fees\",\n    \"description\": \"Academic tuition and course fees\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/cost-categories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "cost-categories"]
+						}
+					}
+				},
+				{
+					"name": "List Cost Categories",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/cost-categories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "cost-categories"]
+						}
+					}
+				},
+				{
+					"name": "Set Scholarship Budgets",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"budgets\": [\n        {\n            \"cost_category_id\": 1,\n            \"planned_amount\": 10000.00\n        },\n        {\n            \"cost_category_id\": 2,\n            \"planned_amount\": 5000.00\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/scholarships/1/budgets",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "scholarships", "1", "budgets"]
+						}
+					}
+				},
+				{
+					"name": "View Scholarship Budgets",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/scholarships/1/budgets",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "scholarships", "1", "budgets"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Disbursement Management",
+			"item": [
+				{
+					"name": "Create Disbursement Schedule",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"schedules\": [\n        {\n            \"cost_category_id\": 1,\n            \"amount\": 1000.00,\n            \"scheduled_date\": \"2024-01-15\",\n            \"description\": \"First semester tuition payment\"\n        },\n        {\n            \"cost_category_id\": 1,\n            \"amount\": 1000.00,\n            \"scheduled_date\": \"2024-05-15\",\n            \"description\": \"Second semester tuition payment\"\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/awards/1/schedules",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "awards", "1", "schedules"]
+						}
+					}
+				},
+				{
+					"name": "Mark Disbursement as Paid",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"amount\": 1000.00,\n    \"idempotency_key\": \"payment_12345_20240115\",\n    \"payment_date\": \"2024-01-15\",\n    \"notes\": \"Payment processed successfully\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/disbursements/1/pay",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "disbursements", "1", "pay"]
+						}
+					}
+				},
+				{
+					"name": "View Admin Disbursements",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/disbursements",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "disbursements"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Receipt Management",
+			"item": [
+				{
+					"name": "Verify Receipt",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"verified\",\n    \"notes\": \"Receipt verified and matches disbursement amount\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/receipts/1/verify",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "receipts", "1", "verify"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Reports",
+			"item": [
+				{
+					"name": "Scholarship Report",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/reports/scholarships/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "reports", "scholarships", "1"]
+						}
+					}
+				},
+				{
+					"name": "Award Report",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/reports/awards/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "reports", "awards", "1"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "auth_token",
+			"value": "your_auth_token_here",
+			"type": "string"
+		}
+	]
+} 
